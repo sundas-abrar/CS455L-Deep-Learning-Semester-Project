@@ -3,3 +3,12 @@ data/
 *.h5
 .ipynb_checkpoints/
 __pycache__/
+.env
+.venv/
+venv/
+*.joblib
+*.pkl
+*.log
+smogsight/models/retrained_models/
+smogsight/results/
+.streamlit/secrets.toml

@@ -1,0 +1,133 @@
+{
+  "window": 7,
+  "target": "pm2_5_ugm3",
+  "feature_order": [
+    "pm2_5_ugm3",
+    "temp_max_c",
+    "temp_min_c",
+    "precip_mm",
+    "wind_speed_max_kmh",
+    "rel_humidity_mean_pct",
+    "city_Faisalabad",
+    "city_Gujranwala",
+    "city_Hyderabad",
+    "city_Islamabad",
+    "city_Karachi",
+    "city_Lahore",
+    "city_Multan",
+    "city_Peshawar",
+    "city_Quetta",
+    "city_Rawalpindi",
+    "month",
+    "month_sin",
+    "month_cos"
+  ],
+  "weather_features": [
+    "temp_max_c",
+    "temp_min_c",
+    "precip_mm",
+    "wind_speed_max_kmh",
+    "rel_humidity_mean_pct"
+  ],
+  "other_scaled_columns": [
+    "temp_max_c",
+    "temp_min_c",
+    "precip_mm",
+    "wind_speed_max_kmh",
+    "rel_humidity_mean_pct",
+    "month"
+  ],
+  "city_columns": [
+    "city_Faisalabad",
+    "city_Gujranwala",
+    "city_Hyderabad",
+    "city_Islamabad",
+    "city_Karachi",
+    "city_Lahore",
+    "city_Multan",
+    "city_Peshawar",
+    "city_Quetta",
+    "city_Rawalpindi"
+  ],
+  "target_scaler": {
+    "mean": [
+      45.32217416378316
+    ],
+    "scale": [
+      33.320628156619044
+    ]
+  },
+  "other_scaler": {
+    "mean": [
+      29.288985005767017,
+      18.22130334486736,
+      1.6757785467128028,
+      15.251257208765859,
+      59.41476355247982,
+      7.044982698961937
+    ],
+    "scale": [
+      7.578000987713495,
+      7.729159688432939,
+      5.648412557252973,
+      6.509023470489255,
+      17.691853312123058,
+      3.433542004622808
+    ]
+  },
+  "train_end": "2024-12-22",
+  "validation_end": "2025-06-27",
+  "coordinates": {
+    "Faisalabad": {
+      "latitude_deg": 31.4155,
+      "longitude_deg": 73.0897
+    },
+    "Gujranwala": {
+      "latitude_deg": 32.1557,
+      "longitude_deg": 74.187
+    },
+    "Hyderabad": {
+      "latitude_deg": 25.3969,
+      "longitude_deg": 68.3772
+    },
+    "Islamabad": {
+      "latitude_deg": 33.7215,
+      "longitude_deg": 73.0433
+    },
+    "Karachi": {
+      "latitude_deg": 24.8608,
+      "longitude_deg": 67.0104
+    },
+    "Lahore": {
+      "latitude_deg": 31.558,
+      "longitude_deg": 74.3507
+    },
+    "Multan": {
+      "latitude_deg": 30.1968,
+      "longitude_deg": 71.4782
+    },
+    "Peshawar": {
+      "latitude_deg": 34.008,
+      "longitude_deg": 71.5785
+    },
+    "Quetta": {
+      "latitude_deg": 30.1841,
+      "longitude_deg": 67.0014
+    },
+    "Rawalpindi": {
+      "latitude_deg": 33.5973,
+      "longitude_deg": 73.0479
+    }
+  },
+  "daily_rules": {
+    "timezone": "Asia/Karachi",
+    "pm2_5": "mean of hourly cams_global pm2_5, needs at least 20 valid hours",
+    "weather_daily_api_names": {
+      "temp_max_c": "temperature_2m_max",
+      "temp_min_c": "temperature_2m_min",
+      "precip_mm": "precipitation_sum",
+      "wind_speed_max_kmh": "wind_speed_10m_max",
+      "rel_humidity_mean_pct": "relative_humidity_2m_mean"
+    }
+  }
+}
