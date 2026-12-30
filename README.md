@@ -2,7 +2,7 @@
 
 **Do seasonal features improve next-day PM2.5 forecasting across ten Pakistani cities?**
 
-Deep Learning Theory (CS455) Complex Computing Problem.
+Deep Learning Lab (CS455L) semester project
 
 ## Dataset
 - File: `pak_air_quality.csv` (not included in this repository)
