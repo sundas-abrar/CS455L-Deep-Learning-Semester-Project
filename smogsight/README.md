@@ -4,7 +4,7 @@ Streamlit app for next-day PM2.5 forecasting in ten Pakistani cities (CS455 proj
 PM2.5 values are CAMS Global **modelled estimates**, not ground-sensor measurements.
 
 ## Pages
-Home, Command Centre, Forecast Studio, City & Season Explorer, Model Lab, About the Data.
+Home, Forecast Studio, Historical Analysis, City & Season Explorer.
 
 ## Models
 `models/` holds three GRU + seasonal models (seeds 42, 123, 2026), retrained with the original

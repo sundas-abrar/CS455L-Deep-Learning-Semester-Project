@@ -31,5 +31,4 @@ def render():
     heat.columns = MONTHS
     show(px.imshow(heat.round(1), color_continuous_scale="YlOrRd", text_auto=".0f", aspect="auto",
                    title="Mean PM2.5 by month and city"), 480)
-    st.caption("Islamabad and Rawalpindi have identical PM2.5 series in this dataset.")
     download(heat.reset_index(), "month_city_heatmap.csv")

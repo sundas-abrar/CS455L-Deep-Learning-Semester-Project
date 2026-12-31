@@ -1,35 +1,15 @@
-from datetime import timedelta
-import pandas as pd
 import plotly.express as px
 import streamlit as st
-from utils import openmeteo as om
 from utils.config import CITIES, TARGET
 from utils.ui import card, category, data, download, show
 
 
-@st.cache_data(ttl=3600, show_spinner="Fetching recent CAMS values…")
-def recent_all(coords, end):
-    rows = []
-    for city, (lat, lon) in coords.items():
-        s = om.daily_pm25(lat, lon, end - timedelta(days=13), end).dropna()
-        rows += [{"city": city, "date": d, TARGET: v} for d, v in s.items()]
-    return pd.DataFrame(rows)
-
-
 def render():
-    st.title("Command Centre")
+    st.title("Historical Analysis")
     df = data()
     coords = {c: g[["latitude_deg", "longitude_deg"]].iloc[0].tolist() for c, g in df.groupby("city")}
-    a, b = st.columns(2)
-    city = a.selectbox("City", CITIES, index=CITIES.index("Lahore"))
-    source = b.radio("Data", ["Research dataset", "Recent (Open-Meteo)"], horizontal=True)
+    city = st.selectbox("City", CITIES, index=CITIES.index("Lahore"))
     frame = df
-    if source.startswith("Recent"):
-        try:
-            frame = recent_all(coords, om.pkt_today() - timedelta(days=1))
-        except om.DataError as e:
-            st.error(str(e))
-            return
     frame = frame.dropna(subset=[TARGET])
     s = frame[frame.city == city].sort_values("date")
     if s.empty:
@@ -53,6 +33,6 @@ def render():
     with right:
         show(px.bar(day, x=TARGET, y="city", orientation="h", title="City ranking",
                     color_discrete_sequence=["#F4A261"]).update_yaxes(autorange="reversed"))
-    show(px.area(s.tail(60), x="date", y=TARGET, title=f"{city}: recent trend (µg/m³)"))
-    st.caption(f"Source: {source}. Latest date shown: {last.date:%d %b %Y}.")
+    show(px.area(s.tail(60), x="date", y=TARGET, title=f"{city}: last 60 days of the dataset (µg/m³)"))
+    st.caption(f"Source: research dataset. Latest date shown: {last.date:%d %b %Y}.")
     download(s, "city_trend.csv")
